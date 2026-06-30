@@ -1,0 +1,111 @@
+================================================================================
+          HOW TO RUN THE DISH BUDGET ANDROID APPLICATION
+================================================================================
+
+This document contains full details on how to set up, build, and run the 
+DishBudgetApp Android application.
+
+The project is built using:
+- Kotlin (JVM 17 target)
+- Jetpack Compose (Material 3)
+- Room Database (SQLite wrapper)
+- Gradle Build System
+
+Below are the 3 main ways to run this application.
+
+--------------------------------------------------------------------------------
+METHOD 1: THE RECOMMENDED METHOD (Using Android Studio)
+--------------------------------------------------------------------------------
+This is the easiest and most standard way to run, debug, and modify the app.
+
+1. Download & Install Android Studio:
+   - Go to: https://developer.android.com/studio
+   - Download the installer for Windows.
+   - Run the installer and complete the setup wizard (default options are recommended).
+
+2. Open the Project:
+   - Launch Android Studio.
+   - Click "Open" (or "File" -> "Open...").
+   - Navigate to this project folder:
+     C:\Users\student\Documents\DishBudgetApp
+   - Select the folder and click "OK".
+   - Android Studio will begin importing the project and running a "Gradle Sync". 
+     This downloads all the necessary Jetpack Compose and Room dependencies.
+     Wait for the progress bar at the bottom right to finish.
+
+3. Set Up a Device to Run the App:
+   Option A: Using the Android Emulator (Virtual Device)
+   - In Android Studio, open the Device Manager (Tools -> Device Manager).
+   - Click "Create Device" (or "Create Virtual Device").
+   - Choose a phone (e.g., Pixel 7 or Pixel 8) and click "Next".
+   - Select a system image (e.g., API Level 34 or 35) and click "Next". 
+     (If not already downloaded, click the download icon next to it first).
+   - Click "Finish".
+   - Click the green "Play" icon next to the virtual device in Device Manager to start the emulator.
+
+   Option B: Using a Physical Android Phone
+   - On your Android phone, go to Settings -> About Phone -> Tap "Build Number" 7 times to enable Developer Options.
+   - Go to Settings -> System -> Developer Options (or search "Developer Options" in Settings).
+   - Enable "USB Debugging".
+   - Connect your phone to your PC via a USB cable.
+   - A prompt will appear on your phone screen asking to "Allow USB debugging". Tap "Allow".
+   - In Android Studio, your physical phone's name should now appear in the device dropdown list at the top toolbar.
+
+4. Run the Application:
+   - Select your emulator or physical phone from the dropdown list at the top toolbar.
+   - Click the green "Run" button (the Play icon, or press Shift + F10).
+   - Android Studio will compile the code, build the APK, install it on your device, and launch the app.
+
+--------------------------------------------------------------------------------
+METHOD 2: INSTALL THE PRE-BUILT APK DIRECTLY (Fastest)
+--------------------------------------------------------------------------------
+We have already successfully compiled the application for you. The debug APK is ready!
+
+The pre-built APK is located at:
+C:\Users\student\Documents\DishBudgetApp\app\build\outputs\apk\debug\app-debug.apk
+
+You can install this APK onto any Android phone or emulator:
+
+On a Physical Android Device:
+1. Copy the `app-debug.apk` file to your phone (via USB cable, Google Drive, email, or messaging app).
+2. On your phone, open any File Manager app.
+3. Locate the `app-debug.apk` file and tap on it.
+4. If prompted to allow installations from unknown sources, follow the settings link and enable it for your File Manager/Browser.
+5. Tap "Install" and then "Open".
+
+On an Emulator (via Command Line / ADB):
+If you have an emulator running and have the Android SDK platform-tools in your path:
+1. Open PowerShell or Command Prompt.
+2. Navigate to this directory:
+   cd C:\Users\student\Documents\DishBudgetApp
+3. Run the following command:
+   C:\Users\student\AppData\Local\Android\Sdk\platform-tools\adb.exe install -r app\build\outputs\apk\debug\app-debug.apk
+4. The app will install on the running emulator instantly.
+
+--------------------------------------------------------------------------------
+METHOD 3: BUILDING FROM THE COMMAND LINE (Using Gradle Wrapper)
+--------------------------------------------------------------------------------
+If you make changes to the code and want to rebuild the APK from the command line without opening Android Studio:
+
+1. Open PowerShell in this project folder (C:\Users\student\Documents\DishBudgetApp).
+2. Clean previous builds:
+   .\gradlew.bat clean
+3. Compile and build the debug APK:
+   .\gradlew.bat assembleDebug
+4. Once completed (BUILD SUCCESSFUL), your updated APK will be generated at:
+   app\build\outputs\apk\debug\app-debug.apk
+
+--------------------------------------------------------------------------------
+PROJECT STRUCTURE & TECH DETAILS
+--------------------------------------------------------------------------------
+For your reference, the project code is structured as follows:
+- app/src/main/AndroidManifest.xml: Declares permissions and entry point (MainActivity).
+- app/src/main/java/com/example/dishbudgetapp/:
+  ├─ MainActivity.kt: Starts the application and sets the theme.
+  ├─ Navigation.kt: Controls screen routing and navigation.
+  ├─ data/: Contains Room Entity, DAOs, Database, and Repository implementation.
+  ├─ ui/: UI screens built using Jetpack Compose (Add/Edit, Daily, Weekly, Monthly, Range, Budgets, Charts, Search).
+  └─ export/: Code for CSV and PDF exporting (utilizing PdfDocument API and standard Java File writer).
+
+If you have any questions or run into any build issues, feel free to ask!
+================================================================================
