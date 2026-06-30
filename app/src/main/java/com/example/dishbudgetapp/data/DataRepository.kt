@@ -13,6 +13,7 @@ interface DataRepository {
 
     // Entries
     val allEntries: Flow<List<Entry>>
+    val allUniqueDishNames: Flow<List<String>>
     fun getEntriesForDate(date: String): Flow<List<Entry>>
     fun getEntriesInDateRange(startDate: String, endDate: String): Flow<List<Entry>>
     fun getEntriesByCategory(category: String): Flow<List<Entry>>
@@ -52,6 +53,8 @@ class DefaultDataRepository(private val database: AppDatabase) : DataRepository 
 
     // Entries
     override val allEntries: Flow<List<Entry>> = entryDao.getAllEntriesFlow()
+
+    override val allUniqueDishNames: Flow<List<String>> = entryDao.getUniqueDishNamesFlow()
 
     override fun getEntriesForDate(date: String): Flow<List<Entry>> = entryDao.getEntriesForDateFlow(date)
 

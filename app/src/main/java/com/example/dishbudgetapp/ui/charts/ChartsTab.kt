@@ -146,7 +146,7 @@ fun ChartsTab(
                         // Text in the center of Donut
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text("Total", fontSize = 14.sp, color = Color.Gray)
-                            Text("$${String.format("%.2f", grandTotal)}", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                            Text("₹${String.format("%.2f", grandTotal)}", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                         }
                     }
 
@@ -176,7 +176,7 @@ fun ChartsTab(
                                     )
                                     Text(category, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
-                                Text("$${String.format("%.2f", total)} (${String.format("%.1f", percent)}%)", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                Text("₹${String.format("%.2f", total)} (${String.format("%.1f", percent)}%)", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -227,7 +227,7 @@ fun ChartsTab(
                             )
                             
                             drawContext.canvas.nativeCanvas.drawText(
-                                "$${String.format("%.0f", gridVal)}",
+                                "₹${String.format("%.0f", gridVal)}",
                                 10f,
                                 y - 5f,
                                 android.graphics.Paint().apply {

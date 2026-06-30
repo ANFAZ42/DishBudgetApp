@@ -3,6 +3,7 @@ package com.example.dishbudgetapp.ui.components
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -38,19 +39,34 @@ fun DayDetailsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Details for ${DateUtils.formatDisplayDate(date)}", fontWeight = FontWeight.Bold) },
+        shape = RoundedCornerShape(28.dp),
+        title = { 
+            Text(
+                "Details", 
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold 
+            ) 
+        },
         text = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 400.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .heightIn(max = 450.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                Text(
+                    DateUtils.formatDisplayDate(date),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Medium
+                )
+
                 if (entries.isEmpty()) {
                     Text("No entries for this day.", modifier = Modifier.padding(16.dp))
                 } else {
                     LazyColumn(
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.weight(1f, fill = false)
                     ) {
                         groupedEntries.forEach { (category, categoryEntries) ->
                             item {
@@ -64,23 +80,24 @@ fun DayDetailsDialog(
                             }
                             items(categoryEntries) { entry ->
                                 Card(
+                                    shape = RoundedCornerShape(12.dp),
                                     colors = CardDefaults.cardColors(
-                                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+                                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
                                     )
                                 ) {
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(8.dp),
+                                            .padding(12.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(entry.dish, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text("${entry.quantity} x $${String.format("%.2f", entry.rate)}", fontSize = 12.sp)
+                                            Text("${entry.quantity} x ₹${String.format("%.2f", entry.rate)}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
                                         Text(
-                                            "$${String.format("%.2f", entry.totalCost)}",
+                                            "₹${String.format("%.2f", entry.totalCost)}",
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 14.sp,
                                             color = MaterialTheme.colorScheme.primary
@@ -92,25 +109,29 @@ fun DayDetailsDialog(
                     }
                 }
                 
-                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Total:", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text("Total Amount", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
-                        "$${String.format("%.2f", grandTotal)}",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp,
+                        "₹${String.format("%.2f", grandTotal)}",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Close")
+            Button(
+                onClick = onDismiss,
+                shape = RoundedCornerShape(20.dp)
+            ) {
+                Text("Dismiss")
             }
         }
     )

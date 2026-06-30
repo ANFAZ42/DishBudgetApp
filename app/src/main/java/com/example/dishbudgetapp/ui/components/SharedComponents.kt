@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -40,27 +41,64 @@ object DateUtils {
 }
 
 @Composable
+fun GeminiBackground(
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit
+) {
+    val isDark = isSystemInDarkTheme()
+    val gradient = if (isDark) {
+        Brush.linearGradient(
+            colors = listOf(
+                Color(0xFF131314),
+                Color(0xFF1E1F20),
+                Color(0xFF001d35)
+            )
+        )
+    } else {
+        Brush.linearGradient(
+            colors = listOf(
+                Color(0xFFFBFCFF),
+                Color(0xFFEEF3FF),
+                Color(0xFFE0E8FF)
+            )
+        )
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(gradient),
+        content = content
+    )
+}
+
+@Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
-    backgroundColor: Color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-    borderColor: Color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f),
+    backgroundColor: Color? = null,
+    borderColor: Color? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val isDark = isSystemInDarkTheme()
+    val bg = backgroundColor ?: if (isDark) Color.White.copy(alpha = 0.05f) else Color.White.copy(alpha = 0.7f)
+    val border = borderColor ?: if (isDark) Color.White.copy(alpha = 0.1f) else Color(0xFF4E87E1).copy(alpha = 0.2f)
+
     Card(
         modifier = modifier
             .fillMaxWidth()
             .border(
                 width = 1.dp,
                 brush = Brush.linearGradient(
-                    colors = listOf(borderColor, borderColor.copy(alpha = 0.05f))
+                    colors = listOf(border, border.copy(alpha = 0.1f))
                 ),
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(24.dp)
             ),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = backgroundColor)
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = bg),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(20.dp),
             content = content
         )
     }
@@ -75,18 +113,18 @@ fun QuantityStepper(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(24.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f))
+            .padding(horizontal = 4.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         IconButton(
             onClick = { if (quantity > 1) onQuantityChange(quantity - 1) },
-            modifier = Modifier.size(36.dp)
+            modifier = Modifier.size(32.dp)
         ) {
             Text(
                 text = "—",
-                fontSize = 20.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
@@ -94,19 +132,20 @@ fun QuantityStepper(
 
         Text(
             text = quantity.toString(),
-            fontSize = 18.sp,
+            fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSecondaryContainer
         )
 
         IconButton(
             onClick = { onQuantityChange(quantity + 1) },
-            modifier = Modifier.size(36.dp)
+            modifier = Modifier.size(32.dp)
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
                 contentDescription = "Increase",
-                tint = MaterialTheme.colorScheme.onSecondaryContainer
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.size(18.dp)
             )
         }
     }
@@ -145,8 +184,17 @@ fun CustomDatePickerButton(
     Button(
         onClick = { datePickerDialog.show() },
         modifier = modifier,
-        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
+        shape = RoundedCornerShape(24.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ),
+        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
     ) {
-        Text(text = "Date: ${DateUtils.formatDisplayDate(selectedDate)}", fontWeight = FontWeight.SemiBold)
+        Text(
+            text = DateUtils.formatDisplayDate(selectedDate), 
+            fontWeight = FontWeight.Medium,
+            fontSize = 14.sp
+        )
     }
 }

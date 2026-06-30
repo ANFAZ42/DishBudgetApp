@@ -140,7 +140,7 @@ fun DailyTab(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("Daily Total Spend:", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                Text("$${String.format("%.2f", grandTotal)}", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
+                Text("₹${String.format("%.2f", grandTotal)}", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
             }
         }
 
@@ -178,7 +178,10 @@ fun DailyTab(
                                     onClick = { onEditEntry(entry.id) },
                                     onLongClick = { onEditEntry(entry.id) }
                                 ),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f)
+                            )
                         ) {
                             Row(
                                 modifier = Modifier
@@ -192,7 +195,7 @@ fun DailyTab(
                                     if (entry.description.isNotEmpty()) {
                                         Text(entry.description, fontSize = 12.sp, color = Color.Gray)
                                     }
-                                    Text("${entry.quantity} x $${String.format("%.2f", entry.rate)}", fontSize = 13.sp)
+                                    Text("${entry.quantity} x ₹${String.format("%.2f", entry.rate)}", fontSize = 13.sp)
                                 }
 
                                 Row(
@@ -200,7 +203,7 @@ fun DailyTab(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     Text(
-                                        "$${String.format("%.2f", entry.totalCost)}",
+                                        "₹${String.format("%.2f", entry.totalCost)}",
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
                                         color = MaterialTheme.colorScheme.primary

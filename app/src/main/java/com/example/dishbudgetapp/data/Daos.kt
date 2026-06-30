@@ -31,6 +31,9 @@ interface EntryDao {
     @Query("SELECT * FROM Entry WHERE dish LIKE '%' || :query || '%' ORDER BY date DESC, id DESC")
     fun searchEntriesByDishFlow(query: String): Flow<List<Entry>>
 
+    @Query("SELECT DISTINCT dish FROM Entry ORDER BY dish ASC")
+    fun getUniqueDishNamesFlow(): Flow<List<String>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(entry: Entry): Long
 

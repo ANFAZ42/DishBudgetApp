@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -112,7 +113,7 @@ fun WeeklyTab(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("Weekly Total Cost:", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                Text("$${String.format("%.2f", weeklyTotal)}", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
+                Text("₹${String.format("%.2f", weeklyTotal)}", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
             }
         }
 
@@ -128,7 +129,10 @@ fun WeeklyTab(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { detailDate = dateStr },
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f)
+                    )
                 ) {
                     Row(
                         modifier = Modifier
@@ -143,7 +147,7 @@ fun WeeklyTab(
                         }
                         
                         Text(
-                            "$${String.format("%.2f", total)}",
+                            "₹${String.format("%.2f", total)}",
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
                             color = if (total > 0) MaterialTheme.colorScheme.primary else Color.Gray

@@ -73,7 +73,7 @@ fun RangeTab(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("Total in Range:", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                Text("$${String.format("%.2f", rangeTotal)}", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
+                Text("₹${String.format("%.2f", rangeTotal)}", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
             }
         }
 
@@ -108,11 +108,11 @@ fun RangeTab(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(entry.dish, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                                 Text("${entry.date} • ${entry.category}", fontSize = 12.sp, color = Color.Gray)
-                                Text("${entry.quantity} x $${String.format("%.2f", entry.rate)}", fontSize = 13.sp)
+                                Text("${entry.quantity} x ₹${String.format("%.2f", entry.rate)}", fontSize = 13.sp)
                             }
                             
                             Text(
-                                "$${String.format("%.2f", entry.totalCost)}",
+                                "₹${String.format("%.2f", entry.totalCost)}",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
                                 color = MaterialTheme.colorScheme.primary

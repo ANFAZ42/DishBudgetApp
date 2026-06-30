@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -104,15 +105,15 @@ fun MonthlyTab(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Select Month (via Date):", fontWeight = FontWeight.Bold)
+            Text("Select Month:", fontWeight = FontWeight.Bold)
             CustomDatePickerButton(selectedDate = selectedDateStr, onDateSelected = { selectedDateStr = it })
         }
 
         Text(
-            text = "Month: $monthTitle",
-            fontSize = 18.sp,
+            text = monthTitle,
+            style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.secondary
+            color = MaterialTheme.colorScheme.primary
         )
 
         // Monthly total card
@@ -122,8 +123,8 @@ fun MonthlyTab(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Monthly Total Cost:", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                Text("$${String.format("%.2f", monthlyTotal)}", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
+                Text("Monthly Total:", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text("₹${String.format("%.2f", monthlyTotal)}", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = MaterialTheme.colorScheme.primary)
             }
         }
 
@@ -141,12 +142,13 @@ fun MonthlyTab(
         } else {
             LazyColumn(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(categoryBreakdown) { (category, total) ->
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f))
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f))
                     ) {
                         Row(
                             modifier = Modifier
@@ -168,7 +170,7 @@ fun MonthlyTab(
                                     color = Color.Gray
                                 )
                                 Text(
-                                    "$${String.format("%.2f", total)}",
+                                    "₹${String.format("%.2f", total)}",
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp,
                                     color = MaterialTheme.colorScheme.primary
@@ -193,7 +195,8 @@ fun MonthlyTab(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { detailDate = dateStr },
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.2f))
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.3f))
                         ) {
                             Row(
                                 modifier = Modifier
@@ -204,7 +207,7 @@ fun MonthlyTab(
                             ) {
                                 Text(DateUtils.formatDisplayDate(dateStr), fontWeight = FontWeight.Medium)
                                 Text(
-                                    "$${String.format("%.2f", total)}",
+                                    "₹${String.format("%.2f", total)}",
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
                                 )

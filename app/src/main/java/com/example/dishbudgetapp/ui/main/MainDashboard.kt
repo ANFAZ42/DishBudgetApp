@@ -3,6 +3,7 @@ package com.example.dishbudgetapp.ui.main
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DateRange
@@ -17,6 +18,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -30,6 +32,7 @@ import com.example.dishbudgetapp.ui.range.RangeTab
 import com.example.dishbudgetapp.ui.charts.ChartsTab
 import com.example.dishbudgetapp.ui.budget.BudgetsTab
 import com.example.dishbudgetapp.ui.search.SearchTab
+import com.example.dishbudgetapp.ui.components.GeminiBackground
 import kotlinx.coroutines.launch
 
 enum class DashboardTab(val title: String, val icon: ImageVector) {
@@ -92,54 +95,66 @@ fun MainDashboard(
             }
         }
     ) {
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(selectedTab.title)
-                        }
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                            Icon(imageVector = Icons.Default.Menu, contentDescription = "Menu")
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        GeminiBackground {
+            Scaffold(
+                containerColor = Color.Transparent,
+                topBar = {
+                    TopAppBar(
+                        title = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    selectedTab.title,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        },
+                        navigationIcon = {
+                            IconButton(onClick = { scope.launch { drawerState.open() } }) {
+                                Icon(imageVector = Icons.Default.Menu, contentDescription = "Menu")
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = Color.Transparent,
+                            titleContentColor = MaterialTheme.colorScheme.onSurface
+                        )
                     )
-                )
-            },
-            floatingActionButton = {
-                if (selectedTab == DashboardTab.DAILY) {
-                    FloatingActionButton(onClick = onAddEntryClick) {
-                        Icon(imageVector = Icons.Default.Add, contentDescription = "Add Entry")
+                },
+                floatingActionButton = {
+                    if (selectedTab == DashboardTab.DAILY) {
+                        FloatingActionButton(
+                            onClick = onAddEntryClick,
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                            shape = RoundedCornerShape(16.dp)
+                        ) {
+                            Icon(imageVector = Icons.Default.Add, contentDescription = "Add Entry")
+                        }
                     }
                 }
-            }
-        ) { innerPadding ->
-            AnimatedContent(
-                targetState = selectedTab,
-                transitionSpec = {
-                    fadeIn(animationSpec = tween(300)) togetherWith
-                            fadeOut(animationSpec = tween(300))
-                },
-                label = "TabTransition"
-            ) { targetTab ->
-                Box(
-                    modifier = modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                ) {
-                    when (targetTab) {
-                        DashboardTab.DAILY -> DailyTab(repository = repository, onEditEntry = onEditEntryClick)
-                        DashboardTab.WEEKLY -> WeeklyTab(repository = repository)
-                        DashboardTab.MONTHLY -> MonthlyTab(repository = repository)
-                        DashboardTab.RANGE -> RangeTab(repository = repository)
-                        DashboardTab.CHARTS -> ChartsTab(repository = repository)
-                        DashboardTab.BUDGETS -> BudgetsTab(repository = repository)
-                        DashboardTab.SEARCH -> SearchTab(repository = repository, onEditEntry = onEditEntryClick)
+            ) { innerPadding ->
+                AnimatedContent(
+                    targetState = selectedTab,
+                    transitionSpec = {
+                        fadeIn(animationSpec = tween(500)) togetherWith
+                                fadeOut(animationSpec = tween(500))
+                    },
+                    label = "TabTransition"
+                ) { targetTab ->
+                    Box(
+                        modifier = modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                    ) {
+                        when (targetTab) {
+                            DashboardTab.DAILY -> DailyTab(repository = repository, onEditEntry = onEditEntryClick)
+                            DashboardTab.WEEKLY -> WeeklyTab(repository = repository)
+                            DashboardTab.MONTHLY -> MonthlyTab(repository = repository)
+                            DashboardTab.RANGE -> RangeTab(repository = repository)
+                            DashboardTab.CHARTS -> ChartsTab(repository = repository)
+                            DashboardTab.BUDGETS -> BudgetsTab(repository = repository)
+                            DashboardTab.SEARCH -> SearchTab(repository = repository, onEditEntry = onEditEntryClick)
+                        }
                     }
                 }
             }

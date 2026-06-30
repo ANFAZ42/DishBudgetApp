@@ -93,7 +93,7 @@ fun SearchTab(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(entry.dish, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                                 Text("${entry.date} • ${entry.category}", fontSize = 12.sp, color = Color.Gray)
-                                Text("${entry.quantity} x $${String.format("%.2f", entry.rate)}", fontSize = 13.sp)
+                                Text("${entry.quantity} x ₹${String.format("%.2f", entry.rate)}", fontSize = 13.sp)
                             }
                             
                             Row(
@@ -101,7 +101,7 @@ fun SearchTab(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    "$${String.format("%.2f", entry.totalCost)}",
+                                    "₹${String.format("%.2f", entry.totalCost)}",
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp,
                                     color = MaterialTheme.colorScheme.primary

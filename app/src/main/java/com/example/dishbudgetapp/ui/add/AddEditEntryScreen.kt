@@ -30,6 +30,7 @@ import com.example.dishbudgetapp.data.DataRepository
 import com.example.dishbudgetapp.data.Entry
 import com.example.dishbudgetapp.ui.components.CustomDatePickerButton
 import com.example.dishbudgetapp.ui.components.QuantityStepper
+import com.example.dishbudgetapp.ui.components.GeminiBackground
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -56,6 +57,17 @@ fun AddEditEntryScreen(
     var description by remember { mutableStateOf("") }
 
     val categories by repository.allCategories.collectAsState(initial = emptyList())
+    val allUniqueDishes by repository.allUniqueDishNames.collectAsState(initial = emptyList())
+    
+    val filteredDishes = remember(dish, allUniqueDishes) {
+        if (dish.length >= 1) {
+            allUniqueDishes.filter { it.contains(dish, ignoreCase = true) && it.equals(dish, ignoreCase = true).not() }
+        } else {
+            emptyList()
+        }
+    }
+    var isSuggestionsExpanded by remember { mutableStateOf(false) }
+
     var showAddCategoryDialog by remember { mutableStateOf(false) }
     var newCategoryName by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -94,7 +106,10 @@ fun AddEditEntryScreen(
                             tint = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(if (entryId == null) "Add Entry" else "Edit Entry")
+                        Text(
+                            if (entryId == null) "Add Entry" else "Edit Entry",
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 },
                 navigationIcon = {
@@ -103,20 +118,22 @@ fun AddEditEntryScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    containerColor = Color.Transparent,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface
                 )
             )
-        }
+        },
+        containerColor = Color.Transparent
     ) { innerPadding ->
-        Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
+        GeminiBackground {
+            Column(
+                modifier = modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .padding(16.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
             // Date Picker Row
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -130,14 +147,45 @@ fun AddEditEntryScreen(
             Divider()
 
             // Dish Name Field
-            OutlinedTextField(
-                value = dish,
-                onValueChange = { dish = it },
-                label = { Text("Dish Name") },
-                placeholder = { Text("e.g. Chicken Caesar Salad") },
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true
-            )
+            Box(modifier = Modifier.fillMaxWidth()) {
+                ExposedDropdownMenuBox(
+                    expanded = isSuggestionsExpanded && filteredDishes.isNotEmpty(),
+                    onExpandedChange = { isSuggestionsExpanded = it },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    OutlinedTextField(
+                        value = dish,
+                        onValueChange = {
+                            dish = it
+                            isSuggestionsExpanded = true
+                        },
+                        label = { Text("Dish Name") },
+                        placeholder = { Text("e.g. Chicken Caesar Salad") },
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, true),
+                        singleLine = true
+                    )
+
+                    ExposedDropdownMenu(
+                        expanded = isSuggestionsExpanded && filteredDishes.isNotEmpty(),
+                        onDismissRequest = { isSuggestionsExpanded = false },
+                        modifier = Modifier.background(MaterialTheme.colorScheme.surface)
+                    ) {
+                        filteredDishes.forEach { suggestion ->
+                            DropdownMenuItem(
+                                text = { Text(suggestion) },
+                                onClick = {
+                                    dish = suggestion
+                                    isSuggestionsExpanded = false
+                                },
+                                contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
+                            )
+                        }
+                    }
+                }
+            }
 
             // Category section
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -184,9 +232,10 @@ fun AddEditEntryScreen(
                     OutlinedTextField(
                         value = rate,
                         onValueChange = { rate = it },
-                        label = { Text("Rate ($)") },
+                        label = { Text("Rate (₹)") },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -198,6 +247,7 @@ fun AddEditEntryScreen(
                 onValueChange = { description = it },
                 label = { Text("Description (Optional)") },
                 placeholder = { Text("e.g. Purchased from Diner, extra cheese") },
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
                 minLines = 3
             )
@@ -214,7 +264,7 @@ fun AddEditEntryScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text("Calculated Total:", fontWeight = FontWeight.Bold)
-                        Text("$${String.format("%.2f", totalCost)}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                        Text("₹${String.format("%.2f", totalCost)}", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }
@@ -265,6 +315,7 @@ fun AddEditEntryScreen(
             }
         }
     }
+}
 
     // Add Category Dialog
     if (showAddCategoryDialog) {

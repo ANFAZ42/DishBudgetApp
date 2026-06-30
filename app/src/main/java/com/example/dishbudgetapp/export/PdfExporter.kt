@@ -70,14 +70,14 @@ object PdfExporter {
         // Draw Summary
         canvas.drawText("Summary:", margin, currentY, headerPaint)
         currentY += 18f
-        canvas.drawText("Total Spends: $${String.format("%.2f", grandTotal)}", margin + 10f, currentY, summaryPaint)
+        canvas.drawText("Total Spends: ₹${String.format("%.2f", grandTotal)}", margin + 10f, currentY, summaryPaint)
         currentY += 18f
         
         // Category spend summary
         canvas.drawText("Spend by Category:", margin + 10f, currentY, headerPaint)
         currentY += 15f
         for ((category, spend) in categorySpends) {
-            canvas.drawText("- $category: $${String.format("%.2f", spend)}", margin + 20f, currentY, bodyPaint)
+            canvas.drawText("- $category: ₹${String.format("%.2f", spend)}", margin + 20f, currentY, bodyPaint)
             currentY += 15f
         }
         currentY += 15f
@@ -136,8 +136,8 @@ object PdfExporter {
             canvas.drawText(dishName, colDish, currentY, bodyPaint)
             canvas.drawText(entry.category, colCategory, currentY, bodyPaint)
             canvas.drawText(entry.quantity.toString(), colQty, currentY, bodyPaint)
-            canvas.drawText("$${String.format("%.2f", entry.rate)}", colRate, currentY, bodyPaint)
-            canvas.drawText("$${String.format("%.2f", entry.totalCost)}", colTotal, currentY, bodyPaint)
+            canvas.drawText("₹${String.format("%.2f", entry.rate)}", colRate, currentY, bodyPaint)
+            canvas.drawText("₹${String.format("%.2f", entry.totalCost)}", colTotal, currentY, bodyPaint)
             
             currentY += 10f
             canvas.drawLine(margin, currentY, a4Width - margin, currentY, linePaint)

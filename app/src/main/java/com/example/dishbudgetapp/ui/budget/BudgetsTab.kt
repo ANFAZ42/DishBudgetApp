@@ -7,6 +7,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,6 +22,8 @@ import androidx.compose.ui.unit.sp
 import com.example.dishbudgetapp.data.Budget
 import com.example.dishbudgetapp.data.Category
 import com.example.dishbudgetapp.data.DataRepository
+import com.example.dishbudgetapp.ui.components.DateUtils
+import com.example.dishbudgetapp.ui.components.GlassCard
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -64,12 +68,16 @@ fun BudgetsTab(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("Weekly Budget Goals", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-        Text(
-            "Current Week: $mondayStr to $sundayStr",
-            fontSize = 12.sp,
-            color = Color.Gray
-        )
+        Text("Weekly Budgets", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        
+        GlassCard {
+            Text(
+                "Week: ${DateUtils.formatDisplayDate(mondayStr)} to ${DateUtils.formatDisplayDate(sundayStr)}",
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Medium
+            )
+        }
 
         LazyColumn(
             modifier = Modifier.weight(1f),
@@ -81,13 +89,14 @@ fun BudgetsTab(
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f))
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -96,17 +105,17 @@ fun BudgetsTab(
                         ) {
                             Column {
                                 Text(category.name, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                                Text("Spend: $${String.format("%.2f", spend)} of $${String.format("%.2f", limit)}", fontSize = 13.sp)
+                                Text("Spend: ₹${String.format("%.2f", spend)} / ₹${String.format("%.2f", limit)}", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             
-                            Button(
+                            IconButton(
                                 onClick = {
                                     selectedCategoryForLimit = category
                                     limitInput = if (limit > 0) limit.toString() else ""
                                 },
-                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                                colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f))
                             ) {
-                                Text("Set Limit")
+                                Icon(Icons.Default.Add, contentDescription = "Set Limit", modifier = Modifier.size(20.dp))
                             }
                         }
 
@@ -119,19 +128,19 @@ fun BudgetsTab(
                                 targetValue = when {
                                     ratio >= 1.0f -> Color(0xFFF44336) // Red
                                     ratio >= 0.8f -> Color(0xFFFFC107) // Amber
-                                    else -> Color(0xFF4CAF50)          // Green
+                                    else -> MaterialTheme.colorScheme.primary
                                 }
                             )
 
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 LinearProgressIndicator(
                                     progress = progress,
                                     color = progressColor,
-                                    trackColor = Color.LightGray.copy(alpha = 0.3f),
+                                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(8.dp)
-                                        .clip(RoundedCornerShape(4.dp))
+                                        .height(6.dp)
+                                        .clip(RoundedCornerShape(3.dp))
                                 )
                                 
                                 val percent = ratio * 100
@@ -141,12 +150,12 @@ fun BudgetsTab(
                                 ) {
                                     Text("${String.format("%.0f", percent)}% used", fontSize = 11.sp, color = progressColor, fontWeight = FontWeight.SemiBold)
                                     if (ratio >= 1.0f) {
-                                        Text("Limit Exceeded!", fontSize = 11.sp, color = Color(0xFFF44336), fontWeight = FontWeight.Bold)
+                                        Text("Over Budget", fontSize = 11.sp, color = Color(0xFFF44336), fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
                         } else {
-                            Text("No budget set for this category", fontSize = 12.sp, color = Color.Gray)
+                            Text("No limit set", fontSize = 12.sp, color = Color.Gray, modifier = Modifier.padding(top = 4.dp))
                         }
                     }
                 }
@@ -158,16 +167,21 @@ fun BudgetsTab(
     selectedCategoryForLimit?.let { category ->
         AlertDialog(
             onDismissRequest = { selectedCategoryForLimit = null },
-            title = { Text("Set Weekly Limit for ${category.name}") },
+            shape = RoundedCornerShape(28.dp),
+            title = { Text("Set Weekly Limit", fontWeight = FontWeight.Bold) },
             text = {
-                OutlinedTextField(
-                    value = limitInput,
-                    onValueChange = { limitInput = it },
-                    label = { Text("Weekly Limit ($)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(category.name, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium)
+                    OutlinedTextField(
+                        value = limitInput,
+                        onValueChange = { limitInput = it },
+                        label = { Text("Limit Amount (₹)") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             },
             confirmButton = {
                 Button(
@@ -179,7 +193,8 @@ fun BudgetsTab(
                             }
                             selectedCategoryForLimit = null
                         }
-                    }
+                    },
+                    shape = RoundedCornerShape(20.dp)
                 ) {
                     Text("Save")
                 }
